@@ -1,0 +1,200 @@
+/* src/pages/Monitoring.css */
+
+/* --- Color Palette & Variables --- */
+:root {
+  --color-high-risk: #e53e3e; /* Red */
+  --color-medium-risk: #dd6b20; /* Orange */
+  --color-low-risk: #38a169; /* Green */
+  --color-trend-increase: #e53e3e; /* Red */
+  --color-trend-decrease: #38a169; /* Green */
+  --color-trend-stable: #718096; /* Gray */
+  --color-text-primary: #1a202c; /* Dark text for headings and values */
+  --color-text-secondary: #4a5568; /* Softer text for labels */
+  --color-text-light: #718096; /* Lightest text, updated for better readability */
+  --color-background: #f7fafc;
+  --color-card-bg: #ffffff;
+  --color-border: #e2e8f0;
+  --color-primary-accent: #4299e1;
+
+  /* Added a professional system font stack */
+  --font-family-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+/* --- Live Status Card --- */
+.live-status-card {
+  font-family: var(--font-family-sans);
+  background-color: var(--color-card-bg);
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border-left: 5px solid; /* Default border, color will be set by risk class */
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+/* --- Hover Effect --- */
+.live-status-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+}
+
+/* --- Card Header & Live Indicator --- */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.card-title {
+  /* Increased font size for better hierarchy */
+  font-size: 1.375rem; /* 22px */
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #38a169;
+  font-weight: 400;
+}
+
+.live-dot-container {
+  position: relative;
+  display: flex;
+  height: 0.75rem;
+  width: 0.75rem;
+}
+
+.ping-animation {
+  position: absolute;
+  display: inline-flex;
+  height: 100%;
+  width: 100%;
+  border-radius: 9999px;
+  background-color: #68d391;
+  opacity: 0.75;
+  animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.live-dot {
+  position: relative;
+  display: inline-flex;
+  border-radius: 9999px;
+  height: 0.75rem;
+  width: 0.75rem;
+  background-color: #38a169;
+}
+
+@keyframes ping {
+  75%, 100% {
+    Transform: scale(2);
+    Opacity: 0;
+  }
+}
+
+/* --- Occupancy Meter --- */
+.occupancy-meter {
+  margin-bottom: 1.5rem; /* Added more space below */
+}
+
+.meter-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.25rem;
+}
+
+.meter-label {
+  font-size: 5rem;
+  font-weight: 500;
+  /* Using secondary text color for better contrast */
+  color: var(--color-text-secondary);
+}
+
+.meter-percentage {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.meter-bar-background {
+  width: 100%;
+  background-color: #e2e8f0;
+  border-radius: 9999px;
+  height: 0.625rem;
+  overflow: hidden; /* Ensures the foreground bar stays contained */
+}
+
+.meter-bar-foreground {
+  height: 100%;
+  border-radius: 9999px;
+}
+
+/* --- Card Metrics --- */
+.card-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.metric-item .metric-label {
+  /* Made labels smaller, uppercase, and spaced out for a professional data viz feel */
+  font-size: 0.75rem; /* 12px */
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.metric-item .metric-value {
+  /* Increased font size to make the data pop */
+  font-size: 1.75rem; /* 28px */
+  font-weight: 700;
+  color: var(--color-text-primary);
+  /* Added some top margin for better separation */
+  margin-top: 0.25rem;
+}
+
+/* --- Dynamic Risk & Trend Colors --- */
+.risk-high {
+  border-left-color: var(--color-high-risk);
+  color: var(--color-high-risk);
+}
+.risk-high .meter-bar-foreground {
+  background-color: var(--color-high-risk);
+}
+
+.risk-medium {
+  border-left-color: var(--color-medium-risk);
+  color: var(--color-medium-risk);
+}
+.risk-medium .meter-bar-foreground {
+  background-color: var(--color-medium-risk);
+}
+
+.risk-low {
+  border-left-color: var(--color-low-risk);
+  color: var(--color-low-risk);
+}
+.risk-low .meter-bar-foreground {
+  background-color: var(--color-low-risk);
+}
+
+/* Reset color for elements inside the card that shouldn't be colored by risk */
+.risk-high .card-title, .risk-high .metric-value,
+.risk-medium .card-title, .risk-medium .metric-value,
+.risk-low .card-title, .risk-low .metric-value {
+  color: var(--color-text-primary);
+}
+.risk-high .meter-label, .risk-medium .meter-label, .risk-low .meter-label,
+.risk-high .metric-item .metric-label, .risk-medium .metric-item .metric-label, .risk-low .metric-item .metric-label {
+  color: var(--color-text-secondary);
+}
+
+.trend-increasing { color: var(--color-trend-increase); }
+.trend-decreasing { color: var(--color-trend-decrease); }
+.trend-stable { color: var(--color-trend-stable); }
+

@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Pilgrimage Crowd Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --spiritual: #9b59b6;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--spiritual));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        nav {
+            background-color: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 1rem 0;
+        }
+        
+        nav li {
+            margin: 0 1rem;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: var(--spiritual);
+            color: white;
+        }
+        
+        section {
+            padding: 4rem 20px;
+            background-color: white;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+        
+        section:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--spiritual);
+        }
+        
+        h3 {
+            color: var(--spiritual);
+            margin: 1.5rem 0 1rem;
+        }
+        
+        .problem-stats {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            margin: 2rem 0;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem;
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card i {
+            font-size: 2.5rem;
+            color: var(--spiritual);
+            margin-bottom: 1rem;
+        }
+        
+        .stat-card h4 {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        
+        .workflow-diagram {
+            max-width: 100%;
+            margin: 2rem auto;
+            text-align: center;
+        }
+        
+        .workflow-steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        
+        .step {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem;
+            width: 200px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .step:not(:last-child)::after {
+            content: "→";
+            position: absolute;
+            right: -30px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--spiritual);
+        }
+        
+        .step-number {
+            background-color: var(--spiritual);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: bold;
+        }
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .tech-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .tech-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .tech-card h4 {
+            color: var(--spiritual);
+            margin-bottom: 0.5rem;
+        }
+        
+        .roadmap {
+            display: flex;
+            flex-direction: column;
+            margin: 2rem 0;
+        }
+        
+        .roadmap-phase {
+            display: flex;
+            margin-bottom: 2rem;
+            align-items: center;
+        }
+        
+        .phase-marker {
+            background-color: var(--spiritual);
+            color: white;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-right: 2rem;
+            flex-shrink: 0;
+        }
+        
+        .phase-content {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            flex: 1;
+        }
+        
+        .conclusion-box {
+            background: linear-gradient(135deg, var(--primary), var(--spiritual));
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        
+        footer {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+        
+        .demo-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin: 2rem 0;
+        }
+        
+        .upload-area {
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            margin: 1rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--spiritual);
+            background-color: #f8f9fa;
+        }
+        
+        .upload-area i {
+            font-size: 3rem;
+            color: #ccc;
+            margin-bottom: 1rem;
+        }
+        
+        .result-display {
+            display: none;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+        }
+        
+        .critical {
+            border-left: 5px solid var(--accent);
+        }
+        
+        .non-critical {
+            border-left: 5px solid var(--success);
+        }
+        
+        .temple-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .temple-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .temple-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .temple-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .temple-content {
+            padding: 1.5rem;
+        }
+        
+        .temple-content h4 {
+            color: var(--spiritual);
+            margin-bottom: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 0.5rem 0;
+            }
+            
+            .roadmap-phase {
+                flex-direction: column;
+            }
+            
+            .phase-marker {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+            
+            .step:not(:last-child)::after {
+                content: "↓";
+                right: 50%;
+                top: auto;
+                bottom: -30px;
+                transform: translateX(50%);
+            }
+            
+            .workflow-steps {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>AI-Powered Pilgrimage Crowd Management</h1>
+            <p>A Hackathon Solution for Safe and Spiritual Temple Experiences in Gujarat</p>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#executive-summary" class="active">Executive Summary</a></li>
+                <li><a href="#problem">The Problem</a></li>
+                <li><a href="#solution">The Solution</a></li>
+                <li><a href="#workflow">Workflow</a></li>
+                <li><a href="#implementation">Implementation</a></li>
+                <li><a href="#future">Future Roadmap</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <section id="executive-summary">
+            <h2>I. Executive Summary</h2>
+            <p>Gujarat's spiritual heritage attracts millions of devotees annually to temples like Somnath, Dwarka, Ambaji, and Pavagadh. However, these pilgrimage centers face significant challenges in managing crowd surges, especially during festivals and auspicious days, leading to safety risks, long waiting times, and diminished spiritual experiences.</p>
+            
+            <p>Current manual monitoring approaches fall short during peak seasons when lakhs of devotees gather simultaneously. The lack of real-time information, predictive capabilities, and integrated systems creates bottlenecks that compromise both safety and the quality of the pilgrimage experience.</p>
+            
+            <div class="conclusion-box">
+                <h3>Our Solution</h3>
+                <p>We propose an integrated technology platform that combines ML/DL-based crowd prediction with n8n-powered workflow automation to create a smart, scalable crowd management system for pilgrimage centers. This solution addresses safety, queue management, traffic control, and pilgrim communication in a holistic manner.</p>
+            </div>
+        </section>
+        
+        <section id="problem">
+            <h2>II. The Critical Problem: Pilgrimage Safety and Experience Challenges</h2>
+            
+            <h3>A. The Pilgrimage Management Crisis</h3>
+            <p>Traditional crowd management methods are inadequate for modern pilgrimage challenges. During peak seasons, these sacred sites become potential hotspots for accidents, health emergencies, and overall visitor dissatisfaction.</p>
+            
+            <div class="problem-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <h4>5-10 Lakhs</h4>
+                    <p>Devotees during major festivals at single temple</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <h4>4-6 Hours</h4>
+                    <p>Average waiting time for darshan during peak days</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-car"></i>
+                    <h4>2-3 Hours</h4>
+                    <p>Additional time spent in traffic near temple towns</p>
+                </div>
+            </div>
+            
+            <h3>B. Key Challenges at Pilgrimage Sites</h3>
+            
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h4>Overcrowding & Queue Management</h4>
+                    <p>Long waiting times, lack of real-time queue visibility, and bottlenecks during entry/exit.</p>
+                </div>
+                <div class="tech-card">
+                    <h4>Safety & Emergency Response</h4>
+                    <p>Risk of stampedes, medical emergencies, and insufficient early warning mechanisms.</p>
+                </div>
+                <div class="tech-card">
+                    <h4>Traffic & Mobility Challenges</h4>
+                    <p>Congested approach roads, parking shortages, and inefficient flow of vehicles.</p>
+                </div>
+                <div class="tech-card">
+                    <h4>Communication Gaps</h4>
+                    <p>Limited digital tools for real-time updates on waiting times, slots, or emergency alerts.</p>
+                </div>
+            </div>
+            
+            <h3>C. Focus Temples in Gujarat</h3>
+            <div class="temple-grid">
+                <div class="temple-card">
+                    <div class="temple-img" style="background-image: url('2.jpg')"></div>
+                    <div class="temple-content">
+                        <h4>Somnath Temple</h4>
+                        <p>One of the 12 Jyotirlinga shrines, attracts over 1 crore pilgrims annually.</p>
+                    </div>
+                </div>
+                <div class="temple-card">
+                    <div class="temple-img" style="background-image: url('3.jpg')"></div>
+                    <div class="temple-content">
+                        <h4>Dwarka Temple</h4>
+                        <p>One of the Char Dham pilgrimage sites, sees massive crowds during festivals.</p>
+                    </div>
+                </div>
+                <div class="temple-card">
+                    <div class="temple-img" style="background-image: url('4.jpg')"></div>
+                    <div class="temple-content">
+                        <h4>Ambaji Temple</h4>
+                        <p>One of the 51 Shakti Peethas, witnesses significant footfall during Navratri.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="solution">
+            <h2>III. Project Proposal: An Integrated Tech Solution</h2>
+            
+            <h3>A. Problem Statement</h3>
+            <div class="conclusion-box">
+                <p>To enhance safety and experience at pilgrimage sites, we will develop a system that uses ML models to predict crowd patterns, computer vision to monitor real-time density, and n8n-powered workflows to automate alerts, queue management, and resource allocation.</p>
+            </div>
+            
+            <h3>B. Why This is a Perfect Hackathon Project</h3>
+            
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h4><i class="fas fa-bullseye"></i> High Social Impact</h4>
+                    <p>Addresses critical safety issues while preserving cultural and spiritual traditions.</p>
+                </div>
+                <div class="tech-card">
+                    <h4><i class="fas fa-cogs"></i> Technically Feasible</h4>
+                    <p>Leverages mature AI/ML research and open-source automation tools.</p>
+                </div>
+                <div class="tech-card">
+                    <h4><i class="fas fa-sync-alt"></i> Technology Synergy</h4>
+                    <p>Perfect integration between predictive ML models and responsive automation.</p>
+                </div>
+                <div class="tech-card">
+                    <h4><i class="fas fa-expand-arrows-alt"></i> Scalable Solution</h4>
+                    <p>Architecture designed to scale across multiple pilgrimage sites in India.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="workflow">
+            <h2>IV. Technical Architecture: Integrating AI with n8n Automation</h2>
+            
+            <h3>A. The AI/ML Component</h3>
+            <p>For our hackathon MVP, we focus on crowd prediction and real-time monitoring - high-impact use cases with available data and proven AI efficacy.</p>
+            
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h4>Time Series Forecasting</h4>
+                    <p>LSTM models trained on historical footfall data, festival calendars, and weather patterns.</p>
+                </div>
+                <div class="tech-card">
+                    <h4>Computer Vision</h4>
+                    <p>YOLO-based models for real-time crowd density estimation from CCTV feeds.</p>
+                </div>
+                <div class="tech-card">
+                    <h4>Anomaly Detection</h4>
+                    <p>ML algorithms to identify unusual crowd patterns that may indicate emergencies.</p>
+                </div>
+            </div>
+            
+            <h3>B. The Automation Component (n8n)</h3>
+            <p>n8n acts as the central orchestration engine, transforming AI insights into actionable management workflows.</p>
+            
+            <div class="workflow-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Data Collection</h4>
+                    <p>CCTV feeds, historical data, and weather info fed into the system</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>AI Analysis</h4>
+                    <p>ML models predict crowd size and monitor real-time density</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Decision Engine</h4>
+                    <p>n8n evaluates thresholds and triggers appropriate responses</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h4>Action & Communication</h4>
+                    <p>Alerts sent to staff, devotees via app, and traffic management systems</p>
+                </div>
+            </div>
+            
+            <div class="demo-section">
+                <h3>Interactive Demo: Crowd Prediction System</h3>
+                <p>Select a temple and date to see predicted crowd levels and recommended actions:</p>
+                
+                <div style="display: flex; gap: 1rem; margin: 1rem 0;">
+                    <select id="templeSelect" style="flex: 1; padding: 0.5rem; border-radius: 4px; border: 1px solid #ccc;">
+                        <option value="somnath">Somnath Temple</option>
+                        <option value="dwarka">Dwarka Temple</option>
+                        <option value="ambaji">Ambaji Temple</option>
+                        <option value="pavagadh">Pavagadh Temple</option>
+                    </select>
+                    <input type="date" id="dateSelect" style="flex: 1; padding: 0.5rem; border-radius: 4px; border: 1px solid #ccc;">
+                    <button id="predictBtn" style="padding: 0.5rem 1rem; background: var(--spiritual); color: white; border: none; border-radius: 4px; cursor: pointer;">Predict Crowd</button>
+                </div>
+                
+                <div class="result-display" id="resultDisplay">
+                    <h4>Prediction Result</h4>
+                    <p id="predictionText"></p>
+                    <p id="actionText"></p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="implementation">
+            <h2>V. Implementation Strategy for a 48-Hour Hackathon</h2>
+            
+            <div class="roadmap">
+                <div class="roadmap-phase">
+                    <div class="phase-marker">
+                        <span>Day 1</span>
+                    </div>
+                    <div class="phase-content">
+                        <h3>Core Model Development and API Setup</h3>
+                        <ul>
+                            <li><strong>Task 1:</strong> Data preprocessing and LSTM model training for crowd prediction</li>
+                            <li><strong>Task 2:</strong> Create basic computer vision API for crowd density estimation</li>
+                            <li><strong>Task 3:</strong> Set up database for historical data and real-time metrics</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="roadmap-phase">
+                    <div class="phase-marker">
+                        <span>Day 2</span>
+                    </div>
+                    <div class="phase-content">
+                        <h3>n8n Workflow Integration and Front-End Development</h3>
+                        <ul>
+                            <li><strong>Task 1:</strong> Build core n8n workflows with webhook triggers and decision nodes</li>
+                            <li><strong>Task 2:</strong> Implement notification systems (SMS, app push, dashboard alerts)</li>
+                            <li><strong>Task 3:</strong> Create pilgrim app interface and admin dashboard</li>
+                            <li><strong>Task 4:</strong> Integrate all components and prepare demo</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Key Technologies Stack</h3>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h4>ML Framework</h4>
+                    <p>TensorFlow/PyTorch</p>
+                </div>
+                <div class="tech-card">
+                    <h4>Computer Vision</h4>
+                    <p>OpenCV, YOLO</p>
+                </div>
+                <div class="tech-card">
+                    <h4>Automation</h4>
+                    <p>n8n</p>
+                </div>
+                <div class="tech-card">
+                    <h4>API Layer</h4>
+                    <p>FastAPI/Node.js</p>
+                </div>
+                <div class="tech-card">
+                    <h4>Frontend</h4>
+                    <p>React.js, Flutter</p>
+                </div>
+                <div class="tech-card">
+                    <h4>Database</h4>
+                    <p>PostgreSQL, Redis</p>
+                </div>
+                <div class="tech-card">
+                    <h4>Notifications</h4>
+                    <p>Twilio, Firebase Cloud Messaging</p>
+                </div>
+                <div class="tech-card">
+                    <h4>Deployment</h4>
+                    <p>Docker, AWS/Azure</p>
+                </div>
+            </div>
+            
+            <h3>System Architecture</h3>
+            <div class="workflow-diagram">
+                <img src="1.svg" alt="System Architecture" style="width: 100%; border-radius: 8px;">
+            </div>
+        </section>
+        
+        <section id="future">
+            <h2>VI. Future Roadmap: Scaling and Enhancement</h2>
+            
+            <h3>A. Enhancing the Core Solution</h3>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h4>Advanced Predictive Analytics</h4>
+                    <p>Incorporate more data sources (social media trends, transportation data) for improved accuracy.</p>
+                </div>
+                <div class="tech-card">
+                    <h4>IoT Integration</h4>
+                    <p>Deploy sensors for environmental monitoring, queue length measurement, and occupancy tracking.</p>
+                </div>
+                <div class="tech-card">
+                    <h4>Personalized Pilgrim Experience</h4>
+                    <p>AI recommendations for optimal visit times, routes, and personalized spiritual itineraries.</p>
+                </div>
+            </div>
+            
+            <h3>B. Expansion to Other Pilgrimage Sites</h3>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <h4>Multi-Lingual Support</h4>
+                    <p>Expand language options to cater to diverse pilgrim demographics across India.</p>
+                </div>
+                <div class="tech-card">
+                    <h4>Integration with Government Systems</h4>
+                    <p>Connect with traffic management, emergency services, and tourism departments.</p>
+                </div>
+                <div class="tech-card">
+                    <h4>Commercial Model</h4>
+                    <p>Develop sustainable revenue models through premium features and government partnerships.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section>
+            <h2>VII. Conclusion</h2>
+            <div class="conclusion-box">
+                <p>This hackathon project presents a practical, technology-driven solution to the critical challenge of pilgrimage crowd management in Gujarat. By combining predictive AI models with responsive automation through n8n, we can transform how sacred sites manage visitor flow, ensuring both safety and spiritual fulfillment.</p>
+                <p>The proposed system respects cultural traditions while introducing modern efficiency, creating a blueprint for smart pilgrimage management that can scale across India's diverse spiritual landscape. This project demonstrates how technology can enhance, rather than disrupt, sacred experiences.</p>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>AI-Powered Pilgrimage Crowd Management | A Hackathon Solution for Gujarat's Sacred Sites</p>
+            <p>Enhancing Safety and Spiritual Experience Through Technology</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation highlighting
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('nav a');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Demo functionality
+        const predictBtn = document.getElementById('predictBtn');
+        const resultDisplay = document.getElementById('resultDisplay');
+        const predictionText = document.getElementById('predictionText');
+        const actionText = document.getElementById('actionText');
+        const templeSelect = document.getElementById('templeSelect');
+        const dateSelect = document.getElementById('dateSelect');
+        
+        // Set default date to tomorrow
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        dateSelect.value = tomorrow.toISOString().split('T')[0];
+        
+        predictBtn.addEventListener('click', function() {
+            // Simulate processing delay
+            predictBtn.disabled = true;
+            predictBtn.textContent = 'Predicting...';
+            
+            setTimeout(() => {
+                const temple = templeSelect.options[templeSelect.selectedIndex].text;
+                const date = new Date(dateSelect.value).toLocaleDateString('en-IN', { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+                
+                // Randomly determine crowd level (for demo)
+                const crowdLevel = Math.floor(Math.random() * 3); // 0=Low, 1=Medium, 2=High
+                
+                let crowdText, actionRecommendation;
+                
+                if (crowdLevel === 0) {
+                    crowdText = `Low crowd expected at ${temple} on ${date}. Estimated visitors: 5,000-10,000.`;
+                    actionRecommendation = 'Normal operations. No special crowd management measures needed.';
+                    resultDisplay.className = 'result-display non-critical';
+                } else if (crowdLevel === 1) {
+                    crowdText = `Moderate crowd expected at ${temple} on ${date}. Estimated visitors: 15,000-25,000.`;
+                    actionRecommendation = 'Activate additional queue management. Deploy 20% more staff. Send advisory to pilgrims.';
+                    resultDisplay.className = 'result-display';
+                } else {
+                    crowdText = `High crowd expected at ${temple} on ${date}. Estimated visitors: 40,000-60,000.`;
+                    actionRecommendation = 'Activate emergency protocols. Implement virtual queue system. Coordinate with traffic police. Send high-crowd alerts to all registered pilgrims.';
+                    resultDisplay.className = 'result-display critical';
+                }
+                
+                predictionText.textContent = crowdText;
+                actionText.textContent = actionRecommendation;
+                
+                resultDisplay.style.display = 'block';
+                
+                // Reset button
+                predictBtn.disabled = false;
+                predictBtn.textContent = 'Predict Crowd';
+            }, 1500);
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

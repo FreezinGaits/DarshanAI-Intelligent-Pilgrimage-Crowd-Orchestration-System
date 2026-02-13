@@ -1,0 +1,381 @@
+{
+  "name": "Daily Temple Predictions",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            1
+          ],
+          "hour": 6,
+          "minute": 0
+        },
+        "options": {}
+      },
+      "id": "1",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [300, 200]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://localhost:3000/api/temples",
+        "authentication": "none",
+        "sendHeaders": false,
+        "sendBody": false
+      },
+      "id": "2",
+      "name": "Get Temple List",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [500, 200]
+    },
+    {
+      "parameters": {
+        "mode": "items",
+        "output": "item",
+        "fields": {
+          "values": [
+            {
+              "name": "templeName",
+              "value": "={{ $json.name }}"
+            },
+            {
+              "name": "templeId",
+              "value": "={{ $json._id }}"
+            }
+          ]
+        }
+      },
+      "id": "3",
+      "name": "Extract Temple Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [700, 200]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:8000/predict",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "temple_name",
+              "value": "={{ $json.templeName }}"
+            },
+            {
+              "name": "date",
+              "value": "={{ $now.format('YYYY-MM-DD') }}"
+            },
+            {
+              "name": "include_festivals",
+              "value": true
+            }
+          ]
+        }
+      },
+      "id": "4",
+      "name": "Get AI Prediction",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [900, 200]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true
+          },
+          "conditions": [
+            {
+              "id": "1",
+              "leftValue": "={{ $json.risk_level }}",
+              "rightValue": "🔴 High",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "2",
+              "leftValue": "={{ $json.risk_level }}",
+              "rightValue": "🟡 Moderate",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "5",
+      "name": "Check Risk Level",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1100, 200]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2Api",
+        "resource": "message",
+        "operation": "sendText",
+        "chatId": "YOUR_CHAT_ID",
+        "text": "🚨 HIGH RISK ALERT - {{ $json.temple_name }}\n\n📅 Date: {{ $json.date }}\n👥 Predicted: {{ $json.predicted_visitors }} visitors\n📊 Occupancy: {{ $json.occupancy_rate * 100 }}%\n\n⚠️ Immediate Actions Required:\n{{ $json.recommendations.join('\\n') }}\n\n🕐 Generated: {{ $now.format('YYYY-MM-DD HH:mm') }}"
+      },
+      "id": "6",
+      "name": "Send High Risk Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [1300, 100],
+      "credentials": {
+        "telegramApi": {
+          "id": "telegram-credentials",
+          "name": "Telegram Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2Api",
+        "resource": "message",
+        "operation": "sendText",
+        "chatId": "YOUR_CHAT_ID",
+        "text": "⚠️ MODERATE ALERT - {{ $json.temple_name }}\n\n📅 Date: {{ $json.date }}\n👥 Predicted: {{ $json.predicted_visitors }} visitors\n📊 Occupancy: {{ $json.occupancy_rate * 100 }}%\n\n📋 Recommended Actions:\n{{ $json.recommendations.join('\\n') }}\n\n🕐 Generated: {{ $now.format('YYYY-MM-DD HH:mm') }}"
+      },
+      "id": "7",
+      "name": "Send Moderate Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [1300, 300],
+      "credentials": {
+        "telegramApi": {
+          "id": "telegram-credentials",
+          "name": "Telegram Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/predictions",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "templeId",
+              "value": "={{ $json.templeId }}"
+            },
+            {
+              "name": "templeName",
+              "value": "={{ $json.temple_name }}"
+            },
+            {
+              "name": "date",
+              "value": "={{ $json.date }}"
+            },
+            {
+              "name": "predictedVisitors",
+              "value": "={{ $json.predicted_visitors }}"
+            },
+            {
+              "name": "riskLevel",
+              "value": "={{ $json.risk_level }}"
+            },
+            {
+              "name": "recommendations",
+              "value": "={{ $json.recommendations }}"
+            },
+            {
+              "name": "festival",
+              "value": "={{ $json.festival }}"
+            }
+          ]
+        }
+      },
+      "id": "8",
+      "name": "Save Prediction to DB",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1300, 500]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/alerts",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "templeId",
+              "value": "={{ $json.templeId }}"
+            },
+            {
+              "name": "type",
+              "value": "prediction_alert"
+            },
+            {
+              "name": "severity",
+              "value": "={{ $json.risk_level.includes('🔴') ? 'high' : $json.risk_level.includes('🟡') ? 'medium' : 'low' }}"
+            },
+            {
+              "name": "message",
+              "value": "Predicted {{ $json.predicted_visitors }} visitors for {{ $json.date }} - {{ $json.risk_level }}"
+            },
+            {
+              "name": "predictedCount",
+              "value": "={{ $json.predicted_visitors }}"
+            },
+            {
+              "name": "predictedDate",
+              "value": "={{ $json.date }}"
+            }
+          ]
+        }
+      },
+      "id": "9",
+      "name": "Create Alert Record",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [1500, 200]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Temple List",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Temple List": {
+      "main": [
+        [
+          {
+            "node": "Extract Temple Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Temple Data": {
+      "main": [
+        [
+          {
+            "node": "Get AI Prediction",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get AI Prediction": {
+      "main": [
+        [
+          {
+            "node": "Check Risk Level",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Risk Level": {
+      "main": [
+        [
+          {
+            "node": "Send High Risk Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Moderate Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save Prediction to DB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send High Risk Alert": {
+      "main": [
+        [
+          {
+            "node": "Create Alert Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Moderate Alert": {
+      "main": [
+        [
+          {
+            "node": "Create Alert Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Prediction to DB": {
+      "main": [
+        [
+          {
+            "node": "Create Alert Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

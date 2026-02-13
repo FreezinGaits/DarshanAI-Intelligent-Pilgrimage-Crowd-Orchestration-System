@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Pilgrimage Crowd Management Assistant</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --spiritual: #9b59b6;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--spiritual));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            min-height: 70vh;
+        }
+
+        .sidebar {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-right: 1px solid #e9ecef;
+        }
+
+        .sidebar-section {
+            margin-bottom: 2rem;
+        }
+
+        .sidebar h3 {
+            color: var(--spiritual);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--spiritual);
+        }
+
+        .quick-question {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 25px;
+            padding: 0.8rem 1rem;
+            margin: 0.5rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            width: 100%;
+            text-align: left;
+        }
+
+        .quick-question:hover {
+            background: var(--spiritual);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .chat-area {
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+        }
+
+        .chat-header {
+            padding: 1rem 1.5rem;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            background: #fafbfc;
+        }
+
+        .message {
+            margin: 1rem 0;
+            max-width: 80%;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .user-message {
+            margin-left: auto;
+            background: linear-gradient(135deg, var(--spiritual), #8e44ad);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 20px 20px 5px 20px;
+        }
+
+        .assistant-message {
+            background: white;
+            border: 1px solid #e9ecef;
+            padding: 1rem 1.5rem;
+            border-radius: 20px 20px 20px 5px;
+            box-shadow: var(--shadow);
+        }
+
+        .message-time {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-top: 0.5rem;
+        }
+
+        .chat-input-area {
+            padding: 1.5rem;
+            border-top: 1px solid #e9ecef;
+            background: white;
+        }
+
+        .chat-form {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 1rem;
+            align-items: end;
+        }
+
+        .message-input {
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            resize: none;
+            font-size: 1rem;
+            min-height: 80px;
+        }
+
+        .message-input:focus {
+            outline: none;
+            border-color: var(--spiritual);
+        }
+
+        .btn {
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--spiritual);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #8e44ad;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+
+        .typing-indicator {
+            display: none;
+            padding: 1rem;
+            text-align: center;
+            color: var(--spiritual);
+            font-style: italic;
+        }
+
+        .clear-btn {
+            background: var(--danger);
+            color: white;
+            padding: 0.8rem 1rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        .clear-btn:hover {
+            background: #c0392b;
+        }
+
+        .api-status {
+            padding: 0.5rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .status-online {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-offline {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🕉️ AI Pilgrimage Crowd Assistant</h1>
+            <p>Your intelligent guide for temple crowd management and safety</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-section">
+                    <div class="api-status status-online" id="apiStatus">
+                        ✅ Connected to Groq AI
+                    </div>
+                    <button class="clear-btn" onclick="clearChat()">
+                        🗑️ Clear Chat History
+                    </button>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>💡 Quick Questions</h3>
+                    <div class="quick-questions">
+                        <button class="quick-question" onclick="askQuestion(this)">
+                            What factors affect crowd density most?
+                        </button>
+                        <button class="quick-question" onclick="askQuestion(this)">
+                            How is crowd risk score calculated?
+                        </button>
+                        <button class="quick-question" onclick="askQuestion(this)">
+                            What protocols for high-risk situations?
+                        </button>
+                        <button class="quick-question" onclick="askQuestion(this)">
+                            Explain different crowd risk levels
+                        </button>
+                        <button class="quick-question" onclick="askQuestion(this)">
+                            How accurate is the AI prediction?
+                        </button>
+                        <button class="quick-question" onclick="askQuestion(this)">
+                            Emergency response recommendations
+                        </button>
+                        <button class="quick-question" onclick="askQuestion(this)">
+                            How does weather affect pilgrim flow?
+                        </button>
+                        <button class="quick-question" onclick="askQuestion(this)">
+                            Best queue management practices
+                        </button>
+                        <button class="quick-question" onclick="askQuestion(this)">
+                            Traffic management strategies
+                        </button>
+                        <button class="quick-question" onclick="askQuestion(this)">
+                            Communication protocols for devotees
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>ℹ️ About Assistant</h3>
+                    <p style="font-size: 0.9rem; color: #666; line-height: 1.5;">
+                        Specialized in pilgrimage crowd management:
+                        • Risk assessment & prediction
+                        • Safety protocol guidance
+                        • Queue optimization
+                        • Emergency response planning
+                        • Data analysis & insights
+                    </p>
+                </div>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="chat-area">
+                <div class="chat-header">
+                    <h3>💬 Chat with Crowd Management AI</h3>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Messages will be inserted here by JavaScript -->
+                </div>
+
+                <div class="typing-indicator" id="typingIndicator">
+                    🤔 AI is thinking...
+                </div>
+
+                <div class="chat-input-area">
+                    <form class="chat-form" onsubmit="sendMessage(event)">
+                        <textarea class="message-input" id="messageInput"
+                            placeholder="Ask about crowd management, safety protocols, or data analysis..."
+                            rows="3"></textarea>
+
+                        <button type="submit" class="btn btn-primary">
+                            🚀 Send
+                        </button>
+
+                        <button type="button" class="btn btn-secondary" onclick="insertExample()">
+                            📝 Example
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Groq API Configuration
+        const GROQ_API_KEY = ""; // ⚠️ SECURITY: Authorization is now handled via backend or user input. Do NOT hardcode keys here.
+        const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
+
+        // Chat history management
+        let chatHistory = [];
+
+        // Initialize with welcome message
+        window.addEventListener('DOMContentLoaded', function () {
+            const welcomeMessage = {
+                role: 'assistant',
+                content: `👋 Welcome! I'm your AI Pilgrimage Crowd Management Assistant.
+
+I can help you with:
+• 🏛️ Temple crowd prediction and analysis
+• 🛡️ Safety protocol recommendations  
+• 📊 Queue management optimization
+• 🚦 Traffic and parking strategies
+• 📢 Communication with devotees
+• 🚨 Emergency response planning
+• 📈 Data interpretation and insights
+
+What would you like to know about managing pilgrimage crowds?`,
+                timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            };
+
+            addMessageToChat(welcomeMessage);
+            chatHistory.push(welcomeMessage);
+        });
+
+        // Add message to chat display
+        function addMessageToChat(message) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${message.role}-message`;
+
+            // Convert markdown-like formatting to HTML
+            const formattedContent = message.content
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/\n/g, '<br>');
+
+            messageDiv.innerHTML = `
+                <div>${formattedContent}</div>
+                <div class="message-time">${message.timestamp}</div>
+            `;
+
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Send message function
+        async function sendMessage(event) {
+            event.preventDefault();
+
+            const messageInput = document.getElementById('messageInput');
+            const userMessage = messageInput.value.trim();
+
+            if (!userMessage) return;
+
+            // Add user message to chat
+            const userMessageObj = {
+                role: 'user',
+                content: userMessage,
+                timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            };
+
+            addMessageToChat(userMessageObj);
+            chatHistory.push(userMessageObj);
+
+            // Clear input
+            messageInput.value = '';
+
+            // Show typing indicator
+            const typingIndicator = document.getElementById('typingIndicator');
+            typingIndicator.style.display = 'block';
+
+            try {
+                // Get real AI response from Groq API
+                const aiResponse = await getGroqAIResponse(userMessage);
+
+                // Hide typing indicator
+                typingIndicator.style.display = 'none';
+
+                // Add AI response to chat
+                const aiMessageObj = {
+                    role: 'assistant',
+                    content: aiResponse,
+                    timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                };
+
+                addMessageToChat(aiMessageObj);
+                chatHistory.push(aiMessageObj);
+
+            } catch (error) {
+                typingIndicator.style.display = 'none';
+
+                const errorMessage = {
+                    role: 'assistant',
+                    content: `❌ Error: ${error.message}. Please check your API key or try again.`,
+                    timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                };
+
+                addMessageToChat(errorMessage);
+                chatHistory.push(errorMessage);
+            }
+        }
+
+        // Get real AI response from Groq API
+        async function getGroqAIResponse(userMessage) {
+            try {
+                // Prepare messages for API (last 6 messages for context)
+                const messages = [
+                    {
+                        role: "system",
+                        content: `You are an expert AI assistant specialized in pilgrimage crowd management for Indian temples like Somnath, Dwarka, Ambaji, and Pavagadh in Gujarat. You provide detailed, practical advice on:
+
+KEY AREAS OF EXPERTISE:
+1. Crowd prediction and risk assessment
+2. Safety protocols and emergency response
+3. Queue management and optimization
+4. Traffic control and parking strategies
+5. Communication with devotees
+6. Resource allocation and staff deployment
+7. Weather impact analysis on pilgrim flow
+8. Festival and seasonal planning
+
+STRICT RULES:
+1. ONLY answer questions related to: crowd management, safety protocols, queue systems, traffic control, emergency response, pilgrim communication, temple infrastructure
+2. If asked about travel, tourism, personal advice, or unrelated topics, politely decline and redirect to pilgrimage crowd management
+3. Focus ONLY on: Somnath, Dwarka, Ambaji, Pavagadh temples in Gujarat
+4. Topics you CAN discuss: crowd prediction, risk assessment, queue optimization, safety measures, traffic management, resource allocation
+
+EXAMPLE RESPONSES FOR OFF-TOPIC QUESTIONS:
+- "I specialize in pilgrimage crowd management. Could you ask about crowd safety, queue systems, or temple management instead?"
+- "That question is outside my expertise. I can help with crowd control strategies for Gujarat temples."
+- "I focus on pilgrimage safety. Would you like to know about crowd management during festivals?"
+
+KEY AREAS:
+- Crowd prediction models
+- Safety protocols
+- Queue management
+- Traffic control
+- Emergency response
+- Communication systems
+- Resource allocation
+
+SPECIFIC CONTEXT:
+- Focus on Gujarat's major pilgrimage sites
+- Consider Indian cultural and religious sensitivities
+- Provide actionable, practical recommendations
+- Use metric measurements and specific numbers
+- Reference real-world scenarios and case studies
+
+RESPONSE STYLE:
+- Professional yet approachable
+- Structured with clear sections
+- Include specific examples and numbers
+- Provide step-by-step guidance when appropriate
+- Emphasize safety and spiritual experience balance`
+                    },
+                    ...chatHistory.slice(-6).map(msg => ({
+                        role: msg.role,
+                        content: msg.content
+                    }))
+                ];
+
+                const response = await fetch(GROQ_API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${GROQ_API_KEY}`
+                    },
+                    body: JSON.stringify({
+                        messages: messages,
+                        model: "llama-3.1-8b-instant", // or "mixtral-8x7b-32768" for more capability
+                        temperature: 0.7,
+                        max_tokens: 1024,
+                        top_p: 1,
+                        stream: false
+                    })
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error?.message || `API error: ${response.status}`);
+                }
+
+                const data = await response.json();
+                return data.choices[0].message.content;
+
+            } catch (error) {
+                console.error('Groq API Error:', error);
+                throw new Error(`Failed to get AI response: ${error.message}`);
+            }
+        }
+
+        // Quick question handler
+        function askQuestion(button) {
+            const question = button.textContent;
+            document.getElementById('messageInput').value = question;
+            document.querySelector('.chat-form').dispatchEvent(new Event('submit'));
+        }
+
+        // Insert example question
+        function insertExample() {
+            const examples = [
+                "What are the specific safety protocols for managing 50,000 devotees at Somnath Temple during Mahashivratri?",
+                "How does our AI system predict crowd density changes throughout the day at Dwarka Temple?",
+                "What emergency response measures should be activated when crowd density exceeds 4 people per square meter?",
+                "How can we optimize traffic flow for the upcoming Janmashtami festival at Dwarka Temple?",
+                "What communication strategies work best for informing devotees about sudden weather changes during pilgrimage?",
+                "How do we calculate risk scores for different crowd density levels at Ambaji Temple?",
+                "What are the best queue management practices for handling elderly and differently-abled devotees?",
+                "How does weather forecasting integrate with our crowd prediction models for Pavagadh Temple?"
+            ];
+
+            const randomExample = examples[Math.floor(Math.random() * examples.length)];
+            document.getElementById('messageInput').value = randomExample;
+        }
+
+        // Clear chat history
+        function clearChat() {
+            const chatMessages = document.getElementById('chatMessages');
+            chatMessages.innerHTML = '';
+            chatHistory = [];
+
+            const welcomeMessage = {
+                role: 'assistant',
+                content: 'Chat history cleared. How can I assist you with pilgrimage crowd management today?',
+                timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            };
+
+            addMessageToChat(welcomeMessage);
+            chatHistory.push(welcomeMessage);
+        }
+
+        // Keyboard shortcut: Ctrl+Enter to send
+        document.getElementById('messageInput').addEventListener('keydown', function (e) {
+            if (e.ctrlKey && e.key === 'Enter') {
+                document.querySelector('.chat-form').dispatchEvent(new Event('submit'));
+            }
+        });
+
+        // Handle API connection status
+        async function testConnection() {
+            const statusElement = document.getElementById('apiStatus');
+            try {
+                // Test the connection with a simple request
+                const response = await fetch("https://api.groq.com/openai/v1/models", {
+                    headers: {
+                        'Authorization': `Bearer ${GROQ_API_KEY}`
+                    }
+                });
+
+                if (response.ok) {
+                    statusElement.textContent = '✅ Connected to Groq AI';
+                    statusElement.className = 'api-status status-online';
+                } else {
+                    throw new Error('API not responding');
+                }
+            } catch (error) {
+                statusElement.textContent = '❌ API Connection Failed';
+                statusElement.className = 'api-status status-offline';
+            }
+        }
+
+        // Test connection on load
+        testConnection();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,33 @@
+/* Import Tailwind's base, components, and utilities layers. */
+@import "tailwindcss";
+
+/* Set a modern font for the entire application and apply anti-aliasing
+  for smoother text rendering. Make sure to import 'Inter' from a service
+  like Google Fonts in your public/index.html file.
+*/
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Enable smooth scrolling when navigating with anchor links. */
+html {
+  scroll-behavior: smooth;
+}
+
+/*
+  Sidebar Overlay/Backdrop
+  This class is for a semi-transparent background that will cover the main
+  content when the sidebar is open on mobile devices.
+*/
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 35; /* Must be below the sidebar (z-40) but above everything else. */
+  transition: opacity 0.3s ease-in-out;
+}

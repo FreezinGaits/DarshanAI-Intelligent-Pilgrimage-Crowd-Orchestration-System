@@ -1,0 +1,25 @@
+{
+  "name": "temple-management-api",
+  "version": "1.0.0",
+  "description": "MongoDB backend for temple crowd management",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "init-db": "node scripts/initDatabase.js",
+    "init-staff": "node scripts/initStaff.js",
+    "sample-data": "node scripts/insertSampleData.js",
+    "setup-all": "npm run init-db && npm run init-staff && npm run sample-data",
+    "reset-db": "npm run init-db && npm run init-staff && npm run sample-data"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongodb": "^5.8.0",
+    "mongoose": "^7.5.0",        
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

@@ -1,0 +1,5 @@
+timestamp,temple,current_visitors,queue_length_minutes,parking_occupancy,temperature,security_alerts,crowd_density
+2025-09-25 14:21:48,Somnath,5516,147,38%,26,1,Low
+2025-09-25 14:21:48,Dwarka,3891,127,77%,37,0,Critical
+2025-09-25 14:21:48,Ambaji,1951,128,37%,35,0,High
+2025-09-25 14:21:48,Pavagadh,4370,123,43%,30,2,High

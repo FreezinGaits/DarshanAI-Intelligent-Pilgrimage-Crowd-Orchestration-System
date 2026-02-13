@@ -1,0 +1,33 @@
+{
+  "model_type": "RandomForestRegressor",
+  "trained_date": "2025-09-27T15:47:17.861053",
+  "n_estimators": 100,
+  "features_used": [
+    "temple_encoded",
+    "day_encoded",
+    "month",
+    "year",
+    "weekend",
+    "festival_multiplier",
+    "temperature",
+    "humidity",
+    "special_event"
+  ],
+  "temple_mapping": {
+    "Somnath": 0,
+    "Dwarka": 1,
+    "Ambaji": 2,
+    "Pavagadh": 3
+  },
+  "day_mapping": {
+    "Monday": 0,
+    "Tuesday": 1,
+    "Wednesday": 2,
+    "Thursday": 3,
+    "Friday": 4,
+    "Saturday": 5,
+    "Sunday": 6
+  },
+  "training_samples": 8768,
+  "mae": 211.10190746111402
+}

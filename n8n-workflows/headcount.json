@@ -1,0 +1,232 @@
+{
+  "name": "Process Manual Headcount",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "headcount",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "1",
+      "name": "Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [300, 200],
+      "webhookId": "headcount-webhook"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/realtime/manual-count",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "templeId",
+              "value": "={{ $json.templeId }}"
+            },
+            {
+              "name": "currentCount",
+              "value": "={{ $json.count }}"
+            },
+            {
+              "name": "source",
+              "value": "manual"
+            },
+            {
+              "name": "enteredBy",
+              "value": "={{ $json.staffName }}"
+            },
+            {
+              "name": "notes",
+              "value": "={{ $json.notes }}"
+            }
+          ]
+        }
+      },
+      "id": "2",
+      "name": "Save Headcount to DB",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [500, 200]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true
+          },
+          "conditions": [
+            {
+              "id": "1",
+              "leftValue": "={{ $json.count }}",
+              "rightValue": "={{ $json.capacity * 0.8 }}",
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "3",
+      "name": "Check if Crowded",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [700, 200]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2Api",
+        "resource": "message",
+        "operation": "sendText",
+        "chatId": "YOUR_CHAT_ID",
+        "text": "👥 REAL-TIME ALERT - {{ $json.templeName }}\n\n📊 Current Count: {{ $json.count }} visitors\n🎯 Capacity: {{ $json.capacity }} ({{ $json.occupancyPercentage }}% full)\n\n📍 Location: {{ $json.location }}\n📝 Notes: {{ $json.notes }}\n\n🕐 Reported: {{ $now.format('YYYY-MM-DD HH:mm') }}"
+      },
+      "id": "4",
+      "name": "Send Crowd Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [900, 100],
+      "credentials": {
+        "telegramApi": {
+          "id": "telegram-credentials",
+          "name": "Telegram Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/alerts",
+        "authentication": "none",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "templeId",
+              "value": "={{ $json.templeId }}"
+            },
+            {
+              "name": "type",
+              "value": "realtime_alert"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            },
+            {
+              "name": "message",
+              "value": "High crowd detected: {{ $json.count }} visitors ({{ $json.occupancyPercentage }}% capacity)"
+            },
+            {
+              "name": "currentOccupancy",
+              "value": "={{ $json.count }}"
+            }
+          ]
+        }
+      },
+      "id": "5",
+      "name": "Create Realtime Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [900, 300]
+    },
+    {
+      "parameters": {
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "6",
+      "name": "Success Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1100, 200]
+    }
+  ],
+  "connections": {
+    "Webhook Trigger": {
+      "main": [
+        [
+          {
+            "node": "Save Headcount to DB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Headcount to DB": {
+      "main": [
+        [
+          {
+            "node": "Check if Crowded",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check if Crowded": {
+      "main": [
+        [
+          {
+            "node": "Send Crowd Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Realtime Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Crowd Alert": {
+      "main": [
+        [
+          {
+            "node": "Success Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Realtime Alert": {
+      "main": [
+        [
+          {
+            "node": "Success Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

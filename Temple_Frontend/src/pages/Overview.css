@@ -1,0 +1,117 @@
+/* src/pages/OverviewPage.css */
+
+.overview-container {
+  padding: 2rem;
+  font-family: var(--font-family-sans, sans-serif);
+}
+
+.overview-header {
+  font-size: 2.25rem; /* 36px */
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 2rem;
+}
+
+/* --- Summary Cards --- */
+.summary-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.summary-card {
+  background-color: var(--color-card-bg);
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border-left: 5px solid var(--color-primary-accent);
+}
+
+.summary-card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.summary-card-value {
+  font-size: 2.5rem; /* 40px */
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+/* --- Main Grid Layout --- */
+.overview-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+@media (max-width: 1024px) {
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 1.5rem;
+}
+
+/* --- Chart Container --- */
+.overview-chart-container {
+  background-color: var(--color-card-bg);
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* --- High Traffic Temples List --- */
+.high-traffic-container {
+  background-color: var(--color-card-bg);
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.temple-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.temple-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-border);
+  font-weight: 500;
+}
+
+.temple-list-item:last-child {
+  border-bottom: none;
+}
+
+.temple-list-count {
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.view-all-link {
+  display: block;
+  margin-top: 1.5rem;
+  text-align: center;
+  font-weight: 600;
+  color: var(--color-primary-accent);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.view-all-link:hover {
+  color: var(--color-text-primary);
+}
